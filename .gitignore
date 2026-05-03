@@ -1,0 +1,56 @@
+# Python caches and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.pyre/
+.pytype/
+__pypackages__/
+
+# Virtual environments
+venv/
+.env/
+.venv/
+ENV/
+env/
+venv.bak/
+
+# Environment variables
+.env
+.env.*
+
+# FastAPI / web project artifacts
+*.db
+*.sqlite3
+*.sqlite
+instance/
+.webassets-cache/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+pip-wheel-metadata/
+
+# Editor / OS files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*~
+.DS_Store
+
+# Test and coverage
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+
+# Misc
+ipynb_checkpoints/
+logs/

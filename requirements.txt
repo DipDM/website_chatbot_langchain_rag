@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+sentence-transformers
+langchain
+langchain-community
+langchain-openai
+python-dotenv
+openai
+faiss-cpu
+beautifulsoup4

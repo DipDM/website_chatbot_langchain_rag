@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from loader import url_load,create_chunks
 from store import create_embeddings
@@ -6,6 +7,14 @@ from generate_response import generate_response
 from retriever import get_retriever
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 retriever = get_retriever()
 
 @app.get("/url")
@@ -30,5 +39,7 @@ def ask_me(query:str):
 
     # Convert docs to text context
     context = "\n\n".join([doc.page_content for doc in docs])
+    print(context)
     answer = generate_response(context,query)
-    return {"message":f"{answer}"}
+    return {"question":f"{query}",
+        "answer":f"{answer}"}

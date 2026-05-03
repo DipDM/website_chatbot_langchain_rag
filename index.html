@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RAG Chat UI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 500px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .response {
+            margin-top: 20px;
+            background: #eef3ff;
+            padding: 10px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Ask RAG 🤖</h2>
+
+    <textarea id="query" placeholder="Ask something..."></textarea>
+    <button onclick="askQuestion()">Ask</button>
+
+    <div class="response" id="response"></div>
+</div>
+
+<script>
+async function askQuestion() {
+    const query = document.getElementById("query").value;
+
+    const responseDiv = document.getElementById("response");
+    responseDiv.innerText = "Thinking...";
+
+    try {
+        const res = await fetch("http://127.0.0.1:8000/askme?query=" + encodeURIComponent(query), {
+            method: "POST"
+        });
+
+        const data = await res.json();
+
+        responseDiv.innerText = 
+            "Question: " + data.question + "\n\n" +
+            "Answer:\n" + data.answer;
+
+    } catch (error) {
+        responseDiv.innerText = "Error connecting to API";
+        console.error(error);
+    }
+}
+</script>
+
+</body>
+</html>

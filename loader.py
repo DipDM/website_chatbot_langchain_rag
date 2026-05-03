@@ -13,7 +13,7 @@ def url_load():
 # Step 2 : now Create chunks , chunking process
 
 def create_chunks(docs):
-    splitter = RecursiveCharacterTextSplitter(chunk_size=800,chunk_overlap=100)
+    splitter = RecursiveCharacterTextSplitter(chunk_size=1000,chunk_overlap=300)
     chunks = splitter.split_documents(docs)
     # print(chunks)
     return chunks

@@ -11,7 +11,7 @@ def create_embeddings(chunks):
     vector_store = FAISS.from_documents(chunks,embeddings)
     vector_store.save_local("./faiss_store")
 
-    retriever = vector_store.as_retriever(search_kwargs={"k":4})
+    retriever = vector_store.as_retriever(search_kwargs={"k":8})
 
     return retriever
 
